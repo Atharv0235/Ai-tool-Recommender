@@ -1,0 +1,535 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - ToolHub{% endblock %}
+
+{% block content %}
+    <!-- 1. Hero Section -->
+    <header id="home" class="h-[70vh] md:h-[80vh] flex items-center justify-center text-center bg-white p-6 relative overflow-hidden">
+        <div class="relative z-10 max-w-6xl mx-auto flex flex-col items-center">
+            <!-- Main Heading -->
+            <div class="mb-6">
+                <p class="text-sm text-gray-500 mb-2 tracking-wide uppercase">*AI-powered for short</p>
+                <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-gray-800 leading-tight tracking-tight mb-4">
+                    AI-POWERED TOOL DISCOVERY MADE EASY
+                </h1>
+            </div>
+            
+            <!-- Stats -->
+            <div class="mb-8">
+                <p class="text-lg text-gray-600">
+                    <span class="font-bold text-orange-500">41,587</span> 
+                    <span class="text-orange-500">AI tools</span> for 
+                    <span class="font-bold text-blue-500">12,649</span> 
+                    <span class="text-blue-500">tasks</span> and 
+                    <span class="font-bold text-green-500">5,130</span> 
+                    <span class="text-green-500">jobs</span>
+                </p>
+            </div>
+            
+            <!-- Spotlight -->
+            <div class="mb-8">
+                <div class="flex items-center justify-center space-x-2 bg-gray-100 rounded-full px-4 py-2">
+                    <span class="text-sm text-gray-600">Spotlight:</span>
+                    <div class="flex items-center space-x-2 bg-white rounded-full px-3 py-1 shadow-sm">
+                        <div class="w-6 h-6 bg-gray-800 rounded-full flex items-center justify-center">
+                            <span class="text-white text-xs font-bold">AI</span>
+                        </div>
+                        <span class="text-sm font-medium text-gray-800">Find the perfect AI tool for any task</span>
+                        <span class="bg-red-500 text-white text-xs px-2 py-0.5 rounded-full">Beta</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="w-full max-w-2xl mb-8">
+                <div class="relative">
+                    <input 
+                        type="text" 
+                        placeholder="Search..." 
+                        class="w-full py-4 px-6 pr-20 rounded-full bg-gray-800 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500 text-lg"
+                    >
+                    <div class="absolute right-3 top-1/2 transform -translate-y-1/2 flex items-center space-x-2">
+                        <span class="text-gray-400 text-sm">CTRL</span>
+                        <span class="text-gray-400">+</span>
+                        <span class="text-gray-400 text-sm">K</span>
+                        <button class="bg-orange-500 hover:bg-orange-600 text-white p-2 rounded-full transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Subtitle -->
+            <p class="text-gray-500 text-sm mb-8">
+                #1 website for AI tools. Used by 60M+ humans.
+            </p>
+            
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <button class="flex items-center space-x-2 bg-red-500 hover:bg-red-600 text-white font-semibold py-3 px-6 rounded-full transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    <span>Generate Images</span>
+                </button>
+                <button class="flex items-center space-x-2 bg-gray-800 hover:bg-gray-700 text-white font-semibold py-3 px-6 rounded-full transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                    </svg>
+                    <span>Deals</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="bg-white relative z-20">
+        <div class="container mx-auto p-6 sm:p-10 pt-16">
+
+        <!-- 2. New Released -->
+        <section id="recommendations" class="mb-16">
+            <h2 class="text-3xl font-bold mb-6 text-center">New Released</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Tool Card Placeholder -->
+                <div class="card p-6 flex flex-col items-start space-y-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center font-bold text-gray-600">
+                            <span class="text-3xl">🤖</span>
+                        </div>
+                        <h3 class="text-xl font-bold">Glue AI</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm">Glue AI intelligently connects scattered tools, automates workflows, and unifies data to boost productivity and collaboration.</p>
+                    <div class="flex flex-wrap gap-2 text-xs font-semibold mt-auto">
+                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">AI</span>
+                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full">Productivity</span>
+                        <span class="bg-gray-200 text-gray-700 px-3 py-1 rounded-full">Free</span>
+                    </div>
+                    <button onclick="window.open('https://glue.ai/', '_blank')" class="w-full mt-4 bg-gray-900 text-white font-semibold py-3 px-6 rounded-full shadow-lg hover:bg-gray-700 transition duration-300">
+                        Try Now
+                    </button>
+                </div>
+                <!-- Repeat for other cards -->
+                <div class="card p-6 flex flex-col items-start space-y-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center font-bold text-gray-600">
+                            <span class="text-3xl">💻</span>
+                        </div>
+                        <h3 class="text-xl font-bold">NYRA AI</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm">An intelligent AI system that simplifies complex tasks, enhances decision-making, and delivers personalized automation across domains..</p>
+                    <div class="flex flex-wrap gap-2 text-xs font-semibold mt-auto">
+                        <span class="bg-teal-100 text-teal-800 px-3 py-1 rounded-full">Dev Tools</span>
+                        <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full">Paid</span>
+                    </div>
+                    <button onclick="window.open('https://www.getnyra.ai/', '_blank')" class="w-full mt-4 bg-gray-900 text-white font-semibold py-3 px-6 rounded-full shadow-lg hover:bg-gray-700 transition duration-300">
+                        Try Now
+                    </button>
+                </div>
+                <div class="card p-6 flex flex-col items-start space-y-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center font-bold text-gray-600">
+                            <span class="text-3xl">🎨</span>
+                        </div>
+                        <h3 class="text-xl font-bold">Figma</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm">An intelligent AI system that simplifies complex tasks, enhances decision-making, and delivers personalized automation across domains.</p>
+                    <div class="flex flex-wrap gap-2 text-xs font-semibold mt-auto">
+                        <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full">Design</span>
+                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full">Free</span>
+                    </div>
+                    <button onclick="window.open('https://www.figma.com/', '_blank')" class="w-full mt-4 bg-gray-900 text-white font-semibold py-3 px-6 rounded-full shadow-lg hover:bg-gray-700 transition duration-300">
+                        Try Now
+                    </button>
+                </div>
+                <div class="card p-6 flex flex-col items-start space-y-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center font-bold text-gray-600">
+                            <span class="text-3xl">📊</span>
+                        </div>
+                        <h3 class="text-xl font-bold">stencil by superhands</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm">A lightweight AI browser tool that summarizes web pages, extracts key insights, and accelerates research efficiency.</p>
+                    <div class="flex flex-wrap gap-2 text-xs font-semibold mt-auto">
+                        <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full">Business</span>
+                        <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full">Paid</span>
+                    </div>
+                     <button onclick="window.open('https://superhands.ai/', '_blank')" class="w-full mt-4 bg-gray-900 text-white font-semibold py-3 px-6 rounded-full shadow-lg hover:bg-gray-700 transition duration-300">
+                        Try Now
+                     </button>
+                </div>
+                <div class="card p-6 flex flex-col items-start space-y-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center font-bold text-gray-600">
+                            <span class="text-3xl">🎯</span>
+                        </div>
+                        <h3 class="text-xl font-bold">Focus Master</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm">Boost productivity with advanced focus techniques and time blocking.</p>
+                    <div class="flex flex-wrap gap-2 text-xs font-semibold mt-auto">
+                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Productivity</span>
+                        <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full">Freemium</span>
+                    </div>
+                    <button class="w-full mt-4 bg-gray-900 text-white font-semibold py-3 px-6 rounded-full shadow-lg hover:bg-gray-700 transition duration-300">
+                        Try Now
+                    </button>
+                </div>
+                <div class="card p-6 flex flex-col items-start space-y-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center font-bold text-gray-600">
+                            <span class="text-3xl">🔊</span>
+                        </div>
+                        <h3 class="text-xl font-bold">The Brief</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm">A concise AI summarization tool that transforms long articles into clear, actionable insights within seconds..</p>
+                    <div class="flex flex-wrap gap-2 text-xs font-semibold mt-auto">
+                        <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full">AI</span>
+                        <span class="bg-pink-100 text-pink-800 px-3 py-1 rounded-full">Audio</span>
+                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full">Free</span>
+                    </div>
+                    <button onclick="window.open('https://www.thebriefai.com/', '_blank')" class="w-full mt-4 bg-gray-900 text-white font-semibold py-3 px-6 rounded-full shadow-lg hover:bg-gray-700 transition duration-300">
+                        Try Now
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Trending Now -->
+        <section id="trending" class="mb-16">
+            <h2 class="text-3xl font-bold mb-6 text-center">Trending Now</h2>
+            <div class="flex overflow-x-auto gap-4 py-4 hide-scrollbar">
+                <!-- Trending Card Placeholder -->
+                <div class="flex-shrink-0 card p-4 w-60">
+                    <div class="flex items-center space-x-2 mb-2">
+                        <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-600">
+                            <span class="text-xl">📈</span>
+                        </div>
+                        <h3 class="font-bold text-sm">Perplexity AI</h3>
+                    </div>
+                    <p class="text-gray-500 text-xs">An intelligent conversational search assistant that delivers accurate, cited answers using real-time web information.</p>
+                    <button class="w-full mt-2 text-xs bg-gray-200 text-gray-700 font-semibold py-2 rounded-full hover:bg-gray-300 transition">
+                        View
+                    </button>
+                </div>
+                <!-- Repeat for other trending tools -->
+                 <div class="flex-shrink-0 card p-4 w-60">
+                    <div class="flex items-center space-x-2 mb-2">
+                        <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-600">
+                            <span class="text-xl">💬</span>
+                        </div>
+                        <h3 class="font-bold text-sm">Perplexity AI</h3>
+                    </div>
+                    <p class="text-gray-500 text-xs">An AI-powered search assistant that answers questions with verified sources, real-time information, and concise explanations.</p>
+                    <button class="w-full mt-2 text-xs bg-gray-200 text-gray-700 font-semibold py-2 rounded-full hover:bg-gray-300 transition">
+                        View
+                    </button>
+                </div>
+                <div class="flex-shrink-0 card p-4 w-60">
+                    <div class="flex items-center space-x-2 mb-2">
+                        <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-600">
+                            <span class="text-xl">📝</span>
+                        </div>
+                        <h3 class="font-bold text-sm">Writing Assistant</h3>
+                    </div>
+                    <p class="text-gray-500 text-xs">Short description...</p>
+                    <button class="w-full mt-2 text-xs bg-gray-200 text-gray-700 font-semibold py-2 rounded-full hover:bg-gray-300 transition">
+                        View
+                    </button>
+                </div>
+                <div class="flex-shrink-0 card p-4 w-60">
+                    <div class="flex items-center space-x-2 mb-2">
+                        <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-600">
+                            <span class="text-xl">💰</span>
+                        </div>
+                        <h3 class="font-bold text-sm">Finance Tracker</h3>
+                    </div>
+                    <p class="text-gray-500 text-xs">Short description...</p>
+                    <button class="w-full mt-2 text-xs bg-gray-200 text-gray-700 font-semibold py-2 rounded-full hover:bg-gray-300 transition">
+                        View
+                    </button>
+                </div>
+                <div class="flex-shrink-0 card p-4 w-60">
+                    <div class="flex items-center space-x-2 mb-2">
+                        <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-gray-600">
+                            <span class="text-xl">⚙️</span>
+                        </div>
+                        <h3 class="font-bold text-sm">Automation Tool</h3>
+                    </div>
+                    <p class="text-gray-500 text-xs">Short description...</p>
+                    <button class="w-full mt-2 text-xs bg-gray-200 text-gray-700 font-semibold py-2 rounded-full hover:bg-gray-300 transition">
+                        View
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Categories Section -->
+        <section id="categories" class="mb-16">
+            <h2 class="text-3xl font-bold mb-6 text-center">Browse by Categories</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
+                <!-- Category Card Placeholder -->
+                <a href="{{ url_for('category', name='ai-machine-learning') }}" class="card p-6 flex flex-col items-center text-center hover:bg-gray-50 transition duration-300 cursor-pointer">
+                    <div class="w-16 h-16 mb-4 flex items-center justify-center text-3xl">
+                        🧠
+                    </div>
+                    <h3 class="font-bold text-lg">AI & Machine Learning</h3>
+                </a>
+                <a href="{{ url_for('category', name='developer-tools') }}" class="card p-6 flex flex-col items-center text-center hover:bg-gray-50 transition duration-300 cursor-pointer">
+                    <div class="w-16 h-16 mb-4 flex items-center justify-center text-3xl">
+                        💻
+                    </div>
+                    <h3 class="font-bold text-lg">Developer Tools</h3>
+                </a>
+                <a href="{{ url_for('category', name='design-creativity') }}" class="card p-6 flex flex-col items-center text-center hover:bg-gray-50 transition duration-300 cursor-pointer">
+                    <div class="w-16 h-16 mb-4 flex items-center justify-center text-3xl">
+                        🎨
+                    </div>
+                    <h3 class="font-bold text-lg">Design & Creativity</h3>
+                </a>
+                <a href="{{ url_for('category', name='productivity-study') }}" class="card p-6 flex flex-col items-center text-center hover:bg-gray-50 transition duration-300 cursor-pointer">
+                    <div class="w-16 h-16 mb-4 flex items-center justify-center text-3xl">
+                        📚
+                    </div>
+                    <h3 class="font-bold text-lg">Productivity & Study</h3>
+                </a>
+                <a href="{{ url_for('category', name='business-marketing') }}" class="card p-6 flex flex-col items-center text-center hover:bg-gray-50 transition duration-300 cursor-pointer">
+                    <div class="w-16 h-16 mb-4 flex items-center justify-center text-3xl">
+                        📊
+                    </div>
+                    <h3 class="font-bold text-lg">Business & Marketing</h3>
+                </a>
+            </div>
+        </section>
+        
+        <!-- 5. Tool of the Day -->
+        <section id="featured" class="mb-16">
+            <div class="bg-white rounded-2xl shadow-xl p-8 flex flex-col md:flex-row items-center space-y-6 md:space-y-0 md:space-x-8">
+                <div class="flex-shrink-0 w-24 h-24 md:w-32 md:h-32 rounded-full bg-gray-200 flex items-center justify-center text-5xl">
+                    ✨
+                </div>
+                <div class="flex-grow text-center md:text-left">
+                    <h3 class="text-lg font-bold mb-1 gradient-text">Tool of the Day</h3>
+                    <h4 class="text-3xl font-extrabold mb-2">Text Blaze ✨</h4>
+                    <p class="text-gray-600 mb-4 italic">
+                        "An absolute game-changer for my workflow. The best tool I've used this year!" - A Happy User
+                    </p>
+                    <div class="flex items-center justify-center md:justify-start space-x-4">
+                        <span class="text-yellow-400">★★★★★</span>
+                        <span class="text-gray-500 font-semibold">4.9/5 (1,234 votes)</span>
+                    </div>
+                </div>
+                <button class="flex-shrink-0 bg-gray-900 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-gray-700 transition duration-300">
+                    Explore Today's Tool
+                </button>
+            </div>
+        </section>
+
+        <!-- 6. Community Section -->
+        <section id="community" class="mb-16">
+            <h2 class="text-3xl font-bold mb-6 text-center">Community-Driven Insights</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="card p-8">
+                    <h3 class="text-2xl font-bold mb-4">Most Saved Tools</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-center space-x-3">
+                            <span class="text-xl">🔖</span>
+                            <span class="font-medium text-gray-800">Mindful Planner (325 saves)</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <span class="text-xl">🔖</span>
+                            <span class="font-medium text-gray-800">Quick Write AI (288 saves)</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <span class="text-xl">🔖</span>
+                            <span class="font-medium text-gray-800">DataViz Pro (251 saves)</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card p-8">
+                    <h3 class="text-2xl font-bold mb-4">Popular Collections</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-center space-x-3">
+                            <span class="text-xl">📦</span>
+                            <span class="font-medium text-gray-800">Best No-Code Tools</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <span class="text-xl">📦</span>
+                            <span class="font-medium text-gray-800">Tools for Students</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <span class="text-xl">📦</span>
+                            <span class="font-medium text-gray-800">AI for Artists</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Dynamic Comparisons -->
+        <section id="comparisons" class="mb-16">
+            <h2 class="text-3xl font-bold mb-6 text-center">Compare Before You Choose</h2>
+            <div class="card p-8">
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
+                    <select id="tool1-select" class="p-3 rounded-lg border border-gray-300 w-full sm:w-1/3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="">Select Tool 1</option>
+                        <option value="toolA">Mindful Planner</option>
+                        <option value="toolB">Quick Write AI</option>
+                        <option value="toolC">DataViz Pro</option>
+                    </select>
+                    <span class="text-gray-500 font-bold">vs.</span>
+                    <select id="tool2-select" class="p-3 rounded-lg border border-gray-300 w-full sm:w-1/3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="">Select Tool 2</option>
+                        <option value="toolA">Mindful Planner</option>
+                        <option value="toolB">Quick Write AI</option>
+                        <option value="toolC">DataViz Pro</option>
+                    </select>
+                    <button id="compare-btn" class="bg-blue-500 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-blue-600 transition duration-300">
+                        Build Comparison
+                    </button>
+                </div>
+                <div id="comparison-results" class="hidden mt-8 overflow-x-auto">
+                    <table class="min-w-full bg-white border-collapse rounded-xl">
+                        <thead>
+                            <tr class="bg-gray-100 text-gray-700">
+                                <th class="p-4 text-left font-bold border-b-2 border-gray-200 rounded-tl-xl">Feature</th>
+                                <th id="tool1-name" class="p-4 text-left font-bold border-b-2 border-gray-200"></th>
+                                <th id="tool2-name" class="p-4 text-left font-bold border-b-2 border-gray-200 rounded-tr-xl"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="comparison-table-body" class="text-gray-600">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="mb-16">
+            <div class="card p-12 text-center bg-white">
+                <h2 class="text-4xl font-bold mb-6 gradient-text">About ToolHub</h2>
+                <div class="max-w-4xl mx-auto">
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                        ToolHub is your ultimate destination for discovering the latest and greatest AI & productivity tools. 
+                        We curate a weekly selection of innovative tools that can transform your workflow, boost your productivity, 
+                        and help you stay ahead in the digital age.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-2xl">🔍</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Curated Selection</h3>
+                            <p class="text-gray-600">Hand-picked tools tested by our expert team</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-2xl">👥</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Community Driven</h3>
+                            <p class="text-gray-600">Real reviews and ratings from our community</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-2xl">⚡</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Weekly Updates</h3>
+                            <p class="text-gray-600">Fresh tools and trends delivered every week</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="mb-16">
+            <div class="card p-12 bg-white">
+                <h2 class="text-4xl font-bold mb-6 text-center gradient-text">Get In Touch</h2>
+                <div class="max-w-2xl mx-auto text-center mb-8">
+                    <p class="text-lg text-gray-600">
+                        Have a tool suggestion? Want to partner with us? Or just want to say hello? 
+                        We'd love to hear from you!
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                                <span class="text-xl">📧</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg">Email Us</h3>
+                                <p class="text-gray-600">hello@toolhub.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                                <span class="text-xl">💬</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg">Live Chat</h3>
+                                <p class="text-gray-600">Available 9 AM - 6 PM EST</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                                <span class="text-xl">🐦</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg">Follow Us</h3>
+                                <p class="text-gray-600">@ToolHubOfficial</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <input type="text" placeholder="Your Name" class="w-full py-3 px-4 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <input type="email" placeholder="Your Email" class="w-full py-3 px-4 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <textarea placeholder="Your Message" rows="4" class="w-full py-3 px-4 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"></textarea>
+                        <button class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold py-3 px-6 rounded-lg shadow-lg hover:shadow-xl transition duration-300">
+                            Send Message
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Newsletter / CTA -->
+        <section class="mb-16">
+            <div class="card p-8 text-center bg-white">
+                <h3 class="text-3xl font-bold mb-2">Stay ahead with weekly tool updates!</h3>
+                <p class="text-gray-600 mb-6">Get the latest trends and top picks delivered to your inbox every week.</p>
+                <div class="max-w-md mx-auto flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-4">
+                    <input type="email" placeholder="Enter your email address" class="w-full py-3 px-6 rounded-full border-2 border-gray-300 focus:outline-none focus:border-blue-500">
+                    <button class="w-full sm:w-auto bg-gray-900 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-gray-700 transition duration-300">
+                        Subscribe
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        </div>
+    </main>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    // Homepage specific script for comparison if any
+    const toolDataIndex = {
+        toolA: { name: 'Mindful Planner' },
+        toolB: { name: 'Quick Write AI' },
+        toolC: { name: 'DataViz Pro' }
+    };
+
+    const compareBtnIndex = document.getElementById('compare-btn');
+    if (compareBtnIndex) {
+        compareBtnIndex.addEventListener('click', function() {
+            const t1 = document.getElementById('tool1-select').value;
+            const t2 = document.getElementById('tool2-select').value;
+            if (!t1 || !t2) return alert('Select two tools');
+            
+            document.getElementById('tool1-name').textContent = toolDataIndex[t1].name;
+            document.getElementById('tool2-name').textContent = toolDataIndex[t2].name;
+            document.getElementById('comparison-results').classList.remove('hidden');
+        });
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ToolHub - AI Tool Discovery{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #1d4ed8 0%, #7e22ce 100%);
+        }
+        
+        .gradient-text {
+            background: -webkit-linear-gradient(45deg, #1d4ed8, #7e22ce);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .navbar {
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.98);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .navbar-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-link:hover {
+            color: #f97316;
+        }
+
+        .navbar-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            background: linear-gradient(45deg, #f97316, #ea580c);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .navbar-link:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Navigation Bar -->
+    <nav class="navbar fixed top-0 left-0 right-0 z-50 py-3 px-6">
+        <div class="container mx-auto flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center space-x-4">
+                <a href="{{ url_for('home') }}" class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">T</span>
+                    </div>
+                    <span class="hidden sm:block text-xl font-bold text-gray-800">ToolHub</span>
+                </a>
+                
+                <!-- Search Bar -->
+                <div class="hidden md:flex items-center relative">
+                    <div class="relative">
+                        <svg class="w-5 h-5 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                        <input type="text" placeholder="Search ( ctrl + s )" class="pl-10 pr-4 py-2 w-80 bg-gray-100 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Desktop Navigation Links -->
+            <div class="hidden lg:flex items-center space-x-8">
+                <div class="relative group dropdown-container">
+                    <button class="dropdown-toggle navbar-link font-medium text-gray-700 hover:text-orange-500 flex items-center space-x-1" data-dropdown="launches">
+                        <span>Launches</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="dropdown-menu absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200" data-dropdown-menu="launches">
+                        <div class="py-2">
+                            <a href="{{ url_for('todays_launches') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Today's Launches</a>
+                            <a href="{{ url_for('popular_this_week') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Popular This Week</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative group dropdown-container">
+                    <button class="dropdown-toggle navbar-link font-medium text-gray-700 hover:text-orange-500 flex items-center space-x-1" data-dropdown="products">
+                        <span>Categories</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="dropdown-menu absolute top-full left-0 mt-2 w-56 bg-white rounded-lg shadow-lg border border-gray-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200" data-dropdown-menu="products">
+                        <div class="py-2">
+                            <a href="{{ url_for('category', name='ai-machine-learning') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">AI & Machine Learning</a>
+                            <a href="{{ url_for('category', name='developer-tools') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Developer Tools</a>
+                            <a href="{{ url_for('category', name='design-creativity') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Design & Creativity</a>
+                            <a href="{{ url_for('category', name='productivity-study') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Productivity & Study</a>
+                            <a href="{{ url_for('category', name='business-marketing') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Business & Marketing</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="{{ url_for('compare') }}" class="navbar-link font-medium text-gray-700 hover:text-orange-500">Compare</a>
+            </div>
+
+            <!-- Right Side Buttons -->
+            <div class="hidden md:flex items-center space-x-4">
+                <button class="flex items-center space-x-2 px-4 py-2 text-sm font-medium text-gray-700 hover:text-orange-500 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5v-5z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7H4l5-5v5z"></path>
+                    </svg>
+                    <span>Subscribe</span>
+                </button>
+                <a href="{{ url_for('signin') }}" class="bg-orange-500 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-orange-600 transition">
+                    Sign in
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition">
+                <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu md:hidden fixed top-0 left-0 w-full h-full bg-white z-40">
+            <div class="flex flex-col h-full">
+                <!-- Mobile Menu Header -->
+                <div class="flex items-center justify-between p-6 border-b">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">T</span>
+                        </div>
+                        <span class="text-xl font-bold text-gray-800">ToolHub</span>
+                    </div>
+                    <button id="mobile-menu-close" class="p-2 rounded-lg hover:bg-gray-100 transition">
+                        <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Links -->
+                <div class="flex-1 py-6 px-6 overflow-y-auto">
+                    <div class="space-y-6">
+                        <div class="space-y-2">
+                            <h3 class="text-lg font-medium text-gray-800">Launches</h3>
+                            <div class="pl-4 space-y-2">
+                                <a href="{{ url_for('todays_launches') }}" class="block text-gray-600 hover:text-orange-500 transition">Today's Launches</a>
+                                <a href="{{ url_for('popular_this_week') }}" class="block text-gray-600 hover:text-orange-500 transition">Popular This Week</a>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <h3 class="text-lg font-medium text-gray-800">Categories</h3>
+                            <div class="pl-4 space-y-2">
+                                <a href="{{ url_for('category', name='ai-machine-learning') }}" class="block text-gray-600 hover:text-orange-500 transition">AI & ML</a>
+                                <a href="{{ url_for('category', name='developer-tools') }}" class="block text-gray-600 hover:text-orange-500 transition">Dev Tools</a>
+                                <a href="{{ url_for('category', name='design-creativity') }}" class="block text-gray-600 hover:text-orange-500 transition">Design</a>
+                                <a href="{{ url_for('category', name='productivity-study') }}" class="block text-gray-600 hover:text-orange-500 transition">Productivity</a>
+                                <a href="{{ url_for('category', name='business-marketing') }}" class="block text-gray-600 hover:text-orange-500 transition">Business</a>
+                            </div>
+                        </div>
+                        <a href="{{ url_for('compare') }}" class="block text-lg font-medium text-gray-800 hover:text-orange-500 transition">Compare Tools</a>
+                    </div>
+                    <div class="mt-8 space-y-4">
+                        <button class="w-full border border-orange-500 text-orange-500 font-semibold py-3 px-6 rounded-lg hover:bg-orange-50 transition">
+                            Subscribe
+                        </button>
+                        <a href="{{ url_for('signin') }}" class="w-full bg-orange-500 text-white font-semibold py-3 px-6 rounded-lg hover:bg-orange-600 transition block text-center">
+                            Sign in
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-20">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6 sm:px-10 flex flex-col items-center text-center">
+            <div class="mb-6">
+                <span class="text-xl font-bold">ToolHub</span>
+            </div>
+            <div class="flex flex-wrap justify-center space-x-6 mb-6">
+                <a href="#" class="text-gray-400 hover:text-white transition duration-200">About</a>
+                <a href="#" class="text-gray-400 hover:text-white transition duration-200">Contact</a>
+                <a href="#" class="text-gray-400 hover:text-white transition duration-200">Privacy Policy</a>
+                <a href="#" class="text-gray-400 hover:text-white transition duration-200">Terms</a>
+            </div>
+            <p class="text-gray-500 text-sm">&copy; 2025 ToolHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
+
+        if (mobileMenuBtn && mobileMenu && mobileMenuClose) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('open');
+            });
+
+            mobileMenuClose.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+            });
+        }
+
+        // Dropdown menu functionality
+        const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
+        dropdownToggles.forEach(toggle => {
+            toggle.addEventListener('click', function(e) {
+                if (window.innerWidth < 1024) { // Only for mobile/tablet if needed
+                    e.preventDefault();
+                    const dropdownId = this.getAttribute('data-dropdown');
+                    const menu = document.querySelector(`[data-dropdown-menu="${dropdownId}"]`);
+                    menu.classList.toggle('opacity-0');
+                    menu.classList.toggle('invisible');
+                }
+            });
+        });
+    </script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

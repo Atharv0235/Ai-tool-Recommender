@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Popular This Week - ToolHub{% endblock %}
+
+{% block content %}
+    <!-- Header -->
+    <header class="bg-white py-16 pt-32 text-center">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-sm text-gray-500 mb-4 tracking-wide uppercase">This Week's Top Picks</p>
+            <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-gray-800 leading-tight tracking-tight mb-6">
+                MOST POPULAR<br>TOOLS THIS WEEK
+            </h1>
+            <div class="mb-8">
+                <p class="text-lg text-gray-600">
+                    <span class="font-bold text-rose-500">Top 10</span> 
+                    <span class="text-rose-500">trending tools</span> used by 
+                    <span class="font-bold text-orange-500">thousands</span>
+                </p>
+            </div>
+            <!-- Search Bar -->
+            <div class="w-full max-w-2xl mb-8 mx-auto">
+                <div class="relative">
+                    <input type="text" placeholder="Search popular tools..." class="w-full py-4 px-6 pr-20 rounded-full bg-gray-800 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-rose-500 text-lg">
+                    <div class="absolute right-3 top-1/2 transform -translate-y-1/2 flex items-center space-x-2">
+                        <span class="text-gray-400 text-sm">CTRL+K</span>
+                        <button class="bg-rose-500 hover:bg-rose-600 text-white p-2 rounded-full transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="card p-6 flex flex-col relative">
+                <div class="absolute top-4 left-4 bg-gradient-to-r from-yellow-400 to-orange-500 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold shadow-lg">1</div>
+                <div class="flex items-center space-x-4 mb-4 mt-8">
+                    <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-full flex items-center justify-center"><span class="text-2xl">⚡</span></div>
+                    <div>
+                        <h3 class="text-xl font-bold">SuperChat AI</h3>
+                        <p class="text-xs text-gray-500">★★★★★ 4.9 (2.3K)</p>
+                    </div>
+                </div>
+                <p class="text-gray-600 text-sm mb-4 flex-grow">Revolutionary AI chatbot with human-like conversations and multimodal understanding.</p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-xs font-semibold">AI</span>
+                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">Free</span>
+                </div>
+                <button onclick="window.open('#', '_blank')" class="w-full bg-gray-900 text-white font-semibold py-3 px-6 rounded-full hover:bg-gray-700 transition">Try Now</button>
+            </div>
+            <!-- ... -->
+        </div>
+    </main>
+{% endblock %}
